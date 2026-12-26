@@ -202,6 +202,17 @@ h1 {
     transparent 100%
   );
 }
+/* The slow current inside it (src/sunflow.js), fading out before the halo */
+.sun-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0.55;
+  -webkit-mask: radial-gradient(circle closest-side, #000 50%, transparent 73%);
+  mask: radial-gradient(circle closest-side, #000 50%, transparent 73%);
+}
 .sun::after {
   content: '';
   position: absolute;
