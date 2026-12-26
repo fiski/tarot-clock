@@ -10,6 +10,7 @@ import { createSunFlow } from './sunflow.js';
 const RING_R = 0.39;    // card centres, as a fraction of stage size
 const LABEL_R = 0.255;  // month labels, inside the ring
 const CENTER_SCALE = 1.3;
+const ACTIVE_SCALE = 1.12; // accent cards stand a little taller than the rest
 const DIM = 0.2;
 const SMALL_STAGE = 520; // below this (px), cards show a short name
 const SUIT_SHORT = { Pentacles: 'Pents', Cups: 'Cups', Swords: 'Swords', Wands: 'Wands' };
@@ -315,11 +316,12 @@ function later(ms, fn) {
 
 function snapshot(def) {
   return {
-    cards: cardEls.map((_, i) => ({
-      ...def.layout(i),
-      flipped: def.flipped(i),
-      emphasis: def.emphasis ? def.emphasis(i) : 'normal',
-    })),
+    cards: cardEls.map((_, i) => {
+      const pos = def.layout(i);
+      const emphasis = def.emphasis ? def.emphasis(i) : 'normal';
+      const scale = emphasis === 'accent' ? pos.scale * ACTIVE_SCALE : pos.scale;
+      return { ...pos, scale, flipped: def.flipped(i), emphasis };
+    }),
     ring: def.ring,
     labels: MONTHS.map((_, i) => def.labels(i)),
     accentLabels: def.accentLabels || [],
@@ -570,11 +572,10 @@ new ResizeObserver(([entry]) => {
     render({ instant: true });
   } else {
     // Resize: snap to the new geometry without replaying the step.
-    const def = STEPS[step]();
+    shown = snapshot(STEPS[step]());
     cardEls.forEach((el, i) => {
-      const p = def.layout(i);
+      const p = shown.cards[i];
       utils.set(el, { x: p.x, y: p.y, rotate: p.rot, scale: p.scale });
     });
-    shown = snapshot(def);
   }
 }).observe($('stage-wrap'));

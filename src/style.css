@@ -399,6 +399,8 @@ h1 {
 .stage.is-small .name-short { display: block; }
 .stage.is-small .title { font-family: var(--font); letter-spacing: 0; }
 
+/* Grown cards sit above their neighbours so they never tuck under one */
+.card.is-accent { z-index: 2; }
 .card.is-accent .card-front.has-image { box-shadow: 0 0 0 var(--line) var(--red); }
 
 .card.is-accent .card-front,
