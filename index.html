@@ -17,6 +17,7 @@
       <header class="top">
         <div class="brand">Tarot Clock <span class="year" id="year"></span></div>
         <div class="top-actions">
+          <button type="button" class="link" data-action="deck">The deck</button>
           <button type="button" class="link" data-action="demo">Example</button>
           <button type="button" class="link" data-action="draw">Draw your own</button>
         </div>
@@ -50,6 +51,15 @@
         </section>
       </main>
     </div>
+
+    <dialog class="deck" id="deck" aria-labelledby="deck-title">
+      <header class="deck-top">
+        <h2 class="deck-title" id="deck-title">The deck</h2>
+        <p class="deck-note">Visconti-Sforza, Milan, c.1450. All 78 cards. Five are lost or missing from the scans, so they keep a drawn frame.</p>
+        <button type="button" class="deck-close" aria-label="Close">✕</button>
+      </header>
+      <div class="deck-sections"></div>
+    </dialog>
 
     <dialog class="lightbox" id="lightbox" aria-labelledby="lb-name">
       <div class="lb-art"><img class="lb-img" alt="" /><div class="lb-drawn"><span class="lb-glyph"></span></div></div>

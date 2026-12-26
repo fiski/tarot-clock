@@ -30,6 +30,15 @@ export const SUIT_THEMES = {
 
 export const FULL_DECK = ACTIVE.cards;
 
+/** The whole deck in reading order, for the deck view: majors, then each suit. */
+export const DECK_SECTIONS = [
+  { title: 'Major Arcana', cards: FULL_DECK.filter((c) => c.suit === 'Major') },
+  ...Object.keys(SUIT_THEMES).map((suit) => ({ title: suit, cards: FULL_DECK.filter((c) => c.suit === suit) })),
+];
+
+/** One line about the active deck, for the deck view's header. */
+export const DECK_NOTE = ACTIVE.note;
+
 const byName = (cardName) => FULL_DECK.find((c) => c.name === cardName);
 const withReading = ([cardName, reading]) => ({ ...byName(cardName), reading });
 

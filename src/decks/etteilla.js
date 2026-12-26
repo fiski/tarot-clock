@@ -13,6 +13,7 @@
 // lightbox.
 
 export const name = 'Grand Etteilla';
+export const note = 'Grand Etteilla, Paris, c.1880. All 78 cards, with the meanings Etteilla printed on them: upright at the top, reversed at the bottom.';
 
 const ART = `${import.meta.env?.BASE_URL ?? '/'}cards/etteilla/`;
 export const back = `${ART}Back.jpg`;

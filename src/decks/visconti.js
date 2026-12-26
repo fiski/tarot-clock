@@ -5,6 +5,7 @@
 import { MEANINGS } from './standard-meanings.js';
 
 export const name = 'Visconti-Sforza';
+export const note = 'Visconti-Sforza, Milan, c.1450. All 78 cards. Five are lost or missing from the scans, so they keep a drawn frame.';
 export const meanings = MEANINGS;
 
 const SUITS = ['Pentacles', 'Cups', 'Swords', 'Wands'];
