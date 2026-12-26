@@ -7,6 +7,8 @@ const RING_R = 0.39;    // card centres, as a fraction of stage size
 const LABEL_R = 0.255;  // month labels, inside the ring
 const CENTER_SCALE = 1.3;
 const DIM = 0.2;
+const SMALL_STAGE = 520; // below this (px), cards show a short name
+const SUIT_SHORT = { Pentacles: 'Pents', Cups: 'Cups', Swords: 'Swords', Wands: 'Wands' };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = (id) => document.getElementById(id);
@@ -91,8 +93,16 @@ function fillFaces() {
   cards.forEach((c, i) => {
     const el = cardEls[i];
     el.querySelector('.glyph').textContent = c.glyph;
-    // Title box: the major's name (without "The"), or the suit for minors
-    el.querySelector('.title').textContent = c.suit === 'Major' ? c.name.replace(/^The /, '') : c.suit;
+    // Title box: the card's name, so you know what you're looking at.
+    // Full name on roomy cards ("The" dropped: "Chariot", "Seven of Pentacles");
+    // on small stages a short index ("XVI", "7 / Pents") the card can actually hold.
+    // Drawn cards already print the numeral big, so their short label adds the rest.
+    const major = c.suit === 'Major';
+    const short = c.image
+      ? (major ? c.glyph : `${c.glyph}<br>${SUIT_SHORT[c.suit]}`)
+      : (major ? c.name.replace(/^The /, '') : SUIT_SHORT[c.suit]);
+    el.querySelector('.title').innerHTML =
+      `<span class="name-full">${c.name.replace(/^The /, '')}</span><span class="name-short">${short}</span>`;
     // Real card art where the deck has it; otherwise the drawn frame stays
     const img = el.querySelector('.art-img');
     if (c.image) img.src = c.image;
@@ -525,6 +535,7 @@ new ResizeObserver(([entry]) => {
   if (next === S && shown) return;
   S = next;
   stage.style.setProperty('--S', `${S}px`);
+  stage.classList.toggle('is-small', S < SMALL_STAGE);
   layoutLabels();
   if (!shown) {
     // First paint: place everything instantly at step 0.
