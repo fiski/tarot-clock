@@ -133,7 +133,7 @@ function createRings(host) {
       const gap = Math.max(3.2 * devicePixelRatio, size * 0.0129); // the old CSS spacing
       const wave = gap * 9;   // pulse wavelength
       const amp = gap * 0.95; // how far a line moves; under wave / 2π, so lines never cross
-      const phase = t * 0.035;
+      const phase = t * 0.02;
       ctx.clearRect(0, 0, size, size);
       ctx.strokeStyle = '#1b1a18';
       ctx.lineWidth = 0.8 * devicePixelRatio;
