@@ -80,7 +80,7 @@ const cardEls = Array.from({ length: 13 }, (_, i) => {
       <div class="card-back"></div>
       <div class="card-front"><img class="art-img" alt="" decoding="async" /><div class="art"><span class="glyph"></span></div><div class="title"></div></div>
     </div>`;
-  el.addEventListener('click', () => select(i));
+  el.addEventListener('click', () => openCard(i));
   $('cards').append(el);
   return el;
 });
@@ -248,7 +248,6 @@ const STEPS = [
       layout: (i) => STEPS[2]().layout(i),
       flipped: () => true,
       ring: 1,
-      explore: true,
       next: 'Draw your own',
     };
     if (selected !== null) return { ...base, ...readingFor(selected) };
@@ -263,8 +262,8 @@ const STEPS = [
         'On January 1st, it’s just 13 cards. By December 31st, it’s the story of your year.',
       ],
       hint: now.before
-        ? `January 1st is ${now.days} day${now.days === 1 ? '' : 's'} away. Tap any card to read it.`
-        : 'Tap any card to read it with its neighbours.',
+        ? `January 1st is ${now.days} day${now.days === 1 ? '' : 's'} away. Tap any card to see it up close.`
+        : 'Tap any card to see it up close and read it with its neighbours.',
     };
   },
 ];
@@ -277,7 +276,7 @@ function readingFor(i) {
       labels: () => 1, hand: null,
       title: `The year · ${c.name}`,
       body: [c.reading || 'The card of the whole year.', 'It colours every month around it.'],
-      hint: 'Tap a month, or tap the centre again to close.',
+      hint: 'Tap a card to see it up close. Tap an empty spot to clear.',
     };
   }
   const c = spread.months[i];
@@ -292,7 +291,7 @@ function readingFor(i) {
       c.reading || `${c.suit === 'Major' ? 'A major card. One of the months to watch.' : `A ${c.suit.toLowerCase()} month.`}`,
       `Before it, ${MONTHS[p]}: ${spread.months[p].name}. After it, ${MONTHS[n]}: ${spread.months[n].name}. Under all of it, ${spread.center.name}.`,
     ],
-    hint: 'Tap the same card again to close.',
+    hint: 'Tap a card to see it up close. Tap an empty spot to clear.',
   };
 }
 
@@ -439,8 +438,11 @@ function render({ instant = false } = {}) {
   busyUntil = performance.now() + total;
   shown = next;
 
-  stage.classList.toggle('is-explore', !!def.explore);
-  cardEls.forEach((el) => (el.tabIndex = def.explore ? 0 : -1));
+  // Any face-up card can be opened in the lightbox; face-down ones stay inert
+  cardEls.forEach((el, i) => {
+    el.classList.toggle('is-openable', next.cards[i].flipped);
+    el.tabIndex = next.cards[i].flipped ? 0 : -1;
+  });
   renderCopy(def, instant);
   return total;
 }
@@ -473,6 +475,8 @@ function renderCopy(def, instant) {
 
 // ---------- interaction ----------
 
+const lightbox = createLightbox();
+
 function go(to) {
   const clamped = Math.max(0, Math.min(STEPS.length - 1, to));
   if (clamped === step) return;
@@ -481,11 +485,22 @@ function go(to) {
   render();
 }
 
-function select(i) {
-  if (step !== STEPS.length - 1) return;
-  selected = selected === i ? null : i;
-  render();
+/** Tap on a card: open it large if it's face up. On the last step it's also selected. */
+function openCard(i) {
+  if (!shown?.cards[i].flipped) return;
+  if (step === STEPS.length - 1 && selected !== i) {
+    selected = i;
+    render();
+  }
+  lightbox.open([...spread.months, spread.center][i], i, cardEls[i]);
 }
+
+// On the last step, a tap on an empty spot clears the selection
+stage.addEventListener('click', (e) => {
+  if (step !== STEPS.length - 1 || selected === null || e.target.closest('.card')) return;
+  selected = null;
+  render();
+});
 
 function redraw(newSpread) {
   selected = null;
@@ -515,17 +530,12 @@ document.querySelector('[data-action="draw"]').addEventListener('click', () => r
 document.querySelector('[data-action="demo"]').addEventListener('click', () => redraw(demoSpread()));
 
 addEventListener('keydown', (e) => {
+  if (lightbox.isOpen()) return; // the lightbox handles its own keys (Esc closes it)
   if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
   if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(step + 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1); }
   if (e.key === 'Escape' && selected !== null) { selected = null; render(); }
 });
-
-// ---------- lightbox ----------
-
-const lightbox = createLightbox();
-// TEMPORARY (Task 2 check): replaced by real wiring in Task 3
-window.__lb = { lightbox, cardEls, spread: () => spread };
 
 // ---------- sizing ----------
 

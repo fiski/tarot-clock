@@ -276,7 +276,8 @@ h1 {
   perspective: 800px;
   pointer-events: none;
 }
-.stage.is-explore .card { pointer-events: auto; cursor: pointer; }
+.card.is-openable { pointer-events: auto; cursor: pointer; }
+.card.is-openable:hover .card-front { outline: var(--line) solid var(--ink); outline-offset: 3px; }
 
 /* Opaque backing so lines never show through a dimmed card */
 .card::before {
