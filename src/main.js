@@ -432,7 +432,6 @@ function renderCopy(def, instant) {
     });
   }
 
-  $('step-num').textContent = String(step + 1).padStart(2, '0');
   $('prev').disabled = step === 0;
   $('next').textContent = def.next || 'Next';
   [...$('dots').children].forEach((d, i) => d.classList.toggle('is-on', i === step));
@@ -467,7 +466,6 @@ function redraw(newSpread) {
   });
 }
 
-$('step-total').textContent = String(STEPS.length).padStart(2, '0');
 STEPS.forEach((_, i) => {
   const d = document.createElement('button');
   d.type = 'button';
