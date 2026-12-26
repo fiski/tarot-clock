@@ -289,49 +289,29 @@ h1 {
 .card.is-openable { pointer-events: auto; cursor: pointer; }
 .card.is-openable:hover .card-front { outline: var(--line) solid var(--ink); outline-offset: 3px; }
 
-/* Engraved rings behind an accent card, an echo of the ones around the sun:
-   thin circles drifting slowly outward, fading in at the card and out again. */
-@property --ring-shift {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
+/* A soft shadow under an accent card, as if lifted off the table, breathing slowly. */
 .aura {
-  --ring-gap: max(3.2px, calc(var(--S) * 0.0062)); /* same spacing as the sun's rings */
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--cw) * 2.8);
-  aspect-ratio: 1;
-  translate: -50% -50%;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    transparent var(--ring-shift),
-    rgba(27, 26, 24, 0.5) var(--ring-shift) calc(var(--ring-shift) + 1px),
-    transparent calc(var(--ring-shift) + 1px) calc(var(--ring-shift) + var(--ring-gap))
-  );
-  -webkit-mask: radial-gradient(circle closest-side, transparent 30%, #000 50%, rgba(0, 0, 0, 0.45) 74%, transparent 100%);
-  mask: radial-gradient(circle closest-side, transparent 30%, #000 50%, rgba(0, 0, 0, 0.45) 74%, transparent 100%);
+  box-shadow:
+    0 calc(var(--cw) * 0.05) calc(var(--cw) * 0.12) rgba(27, 26, 24, 0.35),
+    0 calc(var(--cw) * 0.1) calc(var(--cw) * 0.45) calc(var(--cw) * 0.02) rgba(27, 26, 24, 0.3);
   opacity: 0;
-  transition: opacity 0.9s ease-out;
+  transition: opacity 0.7s ease-out;
 }
 .card.is-accent .aura {
   opacity: 1;
-  animation: ring-drift 2.6s linear infinite, ring-breathe 6s ease-in-out infinite;
+  animation: shadow-breathe 4s ease-in-out infinite;
 }
-@keyframes ring-drift {
-  to { --ring-shift: var(--ring-gap); }
-}
-@keyframes ring-breathe {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
+@keyframes shadow-breathe {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
 }
 @media (prefers-reduced-motion: reduce) {
   .aura { transition: none; }
-  .card.is-accent .aura { animation: none; opacity: 0.8; }
+  .card.is-accent .aura { animation: none; }
 }
 
 /* Opaque backing so lines never show through a dimmed card */
