@@ -24,7 +24,7 @@ const engraving = $('engraving');
 // Starting values live in anime (not CSS) so its transforms aren't multiplied by CSS `scale`
 utils.set(sun, { scale: 0 });
 utils.set(engraving, { scale: 0.85 });
-const flow = createSunFlow(sun, { reduced: REDUCED });
+const flow = createSunFlow(sun, { reduced: REDUCED, rings: engraving });
 let sunUp = false;
 
 // ---------- state ----------
@@ -390,15 +390,10 @@ function render({ instant = false } = {}) {
     sunUp = !!next.sun;
     if (next.sun) {
       flow.start();
-      engraving.classList.add('is-up');
       running.push(animate(sun, { scale: 1, duration: 2200 * k, ease: 'outExpo' }));
       running.push(animate(engraving, { opacity: 0.75, scale: 1, delay: 250 * k, duration: 2600 * k, ease: 'outExpo' }));
     } else {
-      running.push(animate(sun, { scale: 0, duration: 600 * k, ease: 'inQuart', onComplete: () => {
-        if (sunUp) return;
-        flow.stop();
-        engraving.classList.remove('is-up');
-      } }));
+      running.push(animate(sun, { scale: 0, duration: 600 * k, ease: 'inQuart', onComplete: () => sunUp || flow.stop() }));
       running.push(animate(engraving, { opacity: 0, scale: 0.85, duration: 400 * k, ease: 'inQuad' }));
     }
   }

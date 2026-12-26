@@ -1,6 +1,7 @@
 // A slow current inside the black sun: pale streaks drift sideways and part
 // around the year card, like engraved lines bending around a stone.
 // Potential flow around an ellipse (the card), plus a travelling wave.
+// Also draws the engraved rings around the sun, in the same loop.
 
 const LANES = 46;         // particles start on these lines, so the streaks read as engraving
 const COUNT = 700;
@@ -9,7 +10,7 @@ const FADE = 0.018;       // how quickly trails disappear
 const OBSTACLE = { a: 0.27, b: 0.5 }; // card's half size, in disc radii
 const INK = '227, 223, 213'; // --bone
 
-export function createSunFlow(host, { reduced = false } = {}) {
+export function createSunFlow(host, { reduced = false, rings: ringHost = null } = {}) {
   const canvas = document.createElement('canvas');
   canvas.className = 'sun-flow';
   canvas.setAttribute('aria-hidden', 'true');
@@ -75,8 +76,11 @@ export function createSunFlow(host, { reduced = false } = {}) {
     ctx.stroke();
   }
 
+  const rings = ringHost && createRings(ringHost);
+
   function loop() {
     frame();
+    rings?.draw(t);
     raf = requestAnimationFrame(loop);
   }
 
@@ -89,6 +93,7 @@ export function createSunFlow(host, { reduced = false } = {}) {
       if (reduced) {
         // one still frame: let the trails build up, then stop
         for (let i = 0; i < 240; i++) frame();
+        rings?.draw(0);
         return;
       }
       loop();
@@ -96,6 +101,56 @@ export function createSunFlow(host, { reduced = false } = {}) {
     stop() {
       cancelAnimationFrame(raf);
       raf = 0;
+      ctx.clearRect(0, 0, size, size);
+      rings?.clear();
+    },
+  };
+}
+
+// The engraved rings around the sun, with a pulse rolling outward through them:
+// the lines crowd together and spread apart as it passes, and wobble a little.
+function createRings(host) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'engraving-rings';
+  canvas.setAttribute('aria-hidden', 'true');
+  host.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  let size = 0;
+
+  function resize() {
+    const px = Math.round(canvas.clientWidth * devicePixelRatio);
+    if (!px || px === size) return false;
+    size = canvas.width = canvas.height = px;
+    return true;
+  }
+  new ResizeObserver(resize).observe(canvas);
+
+  return {
+    draw(t) {
+      resize();
+      if (!size) return;
+      const R = size / 2;
+      const gap = Math.max(3.2 * devicePixelRatio, size * 0.0129); // the old CSS spacing
+      const wave = gap * 9;   // pulse wavelength
+      const amp = gap * 0.95; // how far a line moves; under wave / 2π, so lines never cross
+      const phase = t * 0.035;
+      ctx.clearRect(0, 0, size, size);
+      ctx.strokeStyle = '#1b1a18';
+      ctx.lineWidth = 0.8 * devicePixelRatio;
+      ctx.beginPath();
+      for (let r0 = R * 0.6; r0 < R; r0 += gap) {
+        const swell = amp * Math.sin((2 * Math.PI * r0) / wave - phase);
+        for (let i = 0; i <= 96; i++) {
+          const a = (i / 96) * 2 * Math.PI;
+          const wobble = gap * 0.22 * Math.sin(3 * a + r0 * 0.04 - phase * 0.4);
+          const r = r0 + swell + wobble;
+          const x = R + r * Math.cos(a), y = R + r * Math.sin(a);
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+      }
+      ctx.stroke();
+    },
+    clear() {
       ctx.clearRect(0, 0, size, size);
     },
   };
