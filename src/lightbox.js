@@ -14,7 +14,7 @@ export function createLightbox({ onClose } = {}) {
   const q = (sel) => dialog.querySelector(sel);
   const art = q('.lb-art');
   const img = q('.lb-img');
-  let fromEl = null;
+  let fromEl = null;     // the card the current lightbox came out of; null when fully closed
   let closing = false;
   let running = [];
 
@@ -42,8 +42,28 @@ export function createLightbox({ onClose } = {}) {
     };
   }
 
+  /**
+   * Put everything back: card visible, art untransformed, dialog closed.
+   * Safe to call twice. It also runs from the dialog's native `close` event,
+   * because the browser can close the dialog itself (a second Esc or back
+   * gesture can't be cancelled) and the zoom back would then never finish.
+   */
+  function finish() {
+    if (!fromEl) return;
+    const el = fromEl;
+    fromEl = null;
+    stop();
+    closing = false;
+    dialog.classList.remove('is-zooming');
+    art.style.transform = '';
+    el.style.visibility = '';
+    if (dialog.open) dialog.close();
+    el.focus({ preventScroll: true });
+    onClose?.();
+  }
+
   function open(card, index, from) {
-    if (dialog.open) return;
+    if (dialog.open || fromEl) return;
     fromEl = from;
     const { keywords, meaning } = MEANINGS[card.name];
     q('#lb-place').textContent = placeLine(index);
@@ -91,18 +111,9 @@ export function createLightbox({ onClose } = {}) {
     if (!dialog.open || closing) return;
     closing = true;
     stop(); // an Esc mid-zoom closes from wherever the art is now
-    const done = () => {
-      dialog.close();
-      dialog.classList.remove('is-zooming');
-      art.style.transform = '';
-      fromEl.style.visibility = '';
-      closing = false;
-      fromEl.focus({ preventScroll: true });
-      onClose?.();
-    };
 
     if (REDUCED) {
-      running.push(animate(fade, { f: 0, duration: FADE_MS, ease: 'linear', onUpdate: setFade, onComplete: done }));
+      running.push(animate(fade, { f: 0, duration: FADE_MS, ease: 'linear', onUpdate: setFade, onComplete: finish }));
       return;
     }
     dialog.scrollTop = 0;
@@ -110,7 +121,7 @@ export function createLightbox({ onClose } = {}) {
     art.style.transformOrigin = '0 0';
     // Measured against the card's current spot, in case the window changed size
     running.push(
-      animate(art, { ...offsets(), duration: CLOSE_MS, ease: 'inQuart', onComplete: done }),
+      animate(art, { ...offsets(), duration: CLOSE_MS, ease: 'inQuart', onComplete: finish }),
       animate(fade, { f: 0, duration: CLOSE_MS, ease: 'inQuad', onUpdate: setFade }),
     );
   }
@@ -125,6 +136,8 @@ export function createLightbox({ onClose } = {}) {
   });
   // Esc: route through close() so it can animate
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  // However the dialog ended up closed, leave nothing half-done
+  dialog.addEventListener('close', finish);
 
   return { open, close, isOpen: () => dialog.open };
 }
