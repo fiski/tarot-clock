@@ -31,10 +31,37 @@ const RANKS = [
   ['Page', 'P'], ['Knight', 'Kn'], ['Queen', 'Q'], ['King', 'K'],
 ];
 
+// Card art: the Visconti-Sforza deck (Milan, c.1450), public domain scans in public/cards.
+// Five cards are lost from the original deck or missing from the scan set;
+// those keep the drawn placeholder frame.
+const ART = `${import.meta.env.BASE_URL}cards/visconti-sforza/`;
+const SUIT_FILE = { Pentacles: 'Pents', Cups: 'Cups', Swords: 'Swords', Wands: 'Wands' };
+const MISSING = new Set(['Devil', 'Tower', 'Pents12', 'Swords03', 'Cups14']);
+// This deck numbers Justice 8 and Strength 11 (the older order), so majors are
+// looked up by name rather than by our Rider-Waite numbering.
+const MAJOR_FILE = {
+  Fool: '00', Magician: '01', High_Priestess: '02', Empress: '03', Emperor: '04',
+  Hierophant: '05', Lovers: '06', Chariot: '07', Justice: '08', Hermit: '09',
+  Wheel_of_Fortune: '10', Strength: '11', Hanged_Man: '12', Death: '13', Temperance: '14',
+  Devil: '15', Tower: '16', Star: '17', Moon: '18', Sun: '19', Judgement: '20', World: '21',
+};
+const pad = (n) => String(n).padStart(2, '0');
+const art = (key, file) => (MISSING.has(key) ? null : `${ART}${file}.jpg`);
+const majorArt = (name) => {
+  const key = name.replace(/^The /, '').replaceAll(' ', '_');
+  return art(key, `${MAJOR_FILE[key]}_${key}`);
+};
+
 export const FULL_DECK = [
-  ...MAJORS.map((name, i) => ({ name, suit: 'Major', glyph: ROMAN[i] })),
+  ...MAJORS.map((name, i) => ({
+    name, suit: 'Major', glyph: ROMAN[i],
+    image: majorArt(name),
+  })),
   ...Object.keys(SUIT_THEMES).flatMap((suit) =>
-    RANKS.map(([rank, glyph]) => ({ name: `${rank} of ${suit}`, suit, glyph })),
+    RANKS.map(([rank, glyph], r) => ({
+      name: `${rank} of ${suit}`, suit, glyph,
+      image: art(`${SUIT_FILE[suit]}${pad(r + 1)}`, `${SUIT_FILE[suit]}${pad(r + 1)}`),
+    })),
   ),
 ];
 

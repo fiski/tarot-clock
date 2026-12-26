@@ -75,7 +75,7 @@ const cardEls = Array.from({ length: 13 }, (_, i) => {
   el.innerHTML = `
     <div class="card-inner">
       <div class="card-back"></div>
-      <div class="card-front"><div class="art"><span class="glyph"></span></div><div class="title"></div></div>
+      <div class="card-front"><img class="art-img" alt="" decoding="async" /><div class="art"><span class="glyph"></span></div><div class="title"></div></div>
     </div>`;
   el.addEventListener('click', () => select(i));
   $('cards').append(el);
@@ -93,6 +93,11 @@ function fillFaces() {
     el.querySelector('.glyph').textContent = c.glyph;
     // Title box: the major's name (without "The"), or the suit for minors
     el.querySelector('.title').textContent = c.suit === 'Major' ? c.name.replace(/^The /, '') : c.suit;
+    // Real card art where the deck has it; otherwise the drawn frame stays
+    const img = el.querySelector('.art-img');
+    if (c.image) img.src = c.image;
+    else img.removeAttribute('src');
+    el.querySelector('.card-front').classList.toggle('has-image', !!c.image);
     el.classList.toggle('is-major', c.suit === 'Major');
     el.setAttribute('aria-label', i === 12 ? `Card of the year: ${c.name}` : `${MONTHS[i]}: ${c.name}`);
     el.title = c.name;

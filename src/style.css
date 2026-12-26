@@ -9,6 +9,9 @@
   --red: #d6402f;       /* the red sun: only ever means "look here" */
   --line: 1px;
 
+  /* The scans are full colour; print them like a photocopy. Set to `none` for colour. */
+  --art-filter: grayscale(1) contrast(1.12) brightness(1.04);
+
   --font: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
   --font-sc: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
 
@@ -155,8 +158,9 @@ h1 {
 .stage {
   /* --S (stage size in px) is set from JS */
   --S: 600px;
-  --cw: calc(var(--S) * 0.1);
-  --ch: calc(var(--S) * 0.16);
+  /* close to the Visconti-Sforza proportions (1:2) */
+  --cw: calc(var(--S) * 0.088);
+  --ch: calc(var(--S) * 0.17);
   position: relative;
   width: var(--S);
   height: var(--S);
@@ -355,6 +359,23 @@ h1 {
   overflow: hidden;
   transition: border-color 0.4s, color 0.4s;
 }
+
+/* Card art fills the front; the drawn frame is only for cards the deck lacks */
+.art-img { display: none; }
+/* a thin bone mat around the scan, like a print mounted on paper */
+.card-front.has-image { padding: 6%; display: block; overflow: hidden; }
+.card-front.has-image .art-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--art-filter);
+  outline: var(--line) solid rgba(27, 26, 24, 0.5);
+}
+.card-front.has-image .art,
+.card-front.has-image .title { display: none; }
+
+.card.is-accent .card-front.has-image { box-shadow: 0 0 0 var(--line) var(--red); }
 
 .card.is-accent .card-front,
 .card.is-accent .card-back,
