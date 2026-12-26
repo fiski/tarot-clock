@@ -409,12 +409,17 @@ h1 {
   max-width: none;
   max-height: 88dvh;
   padding: 40px 56px 40px 40px;
-  border: var(--line) solid var(--ink);
+  /* --lb-fade (0-1, set from JS) fades the paper, text and backdrop while the art zooms */
+  border: var(--line) solid rgba(27, 26, 24, var(--lb-fade, 1));
   border-radius: 0;
-  background: var(--bone);
+  background: rgba(227, 223, 213, var(--lb-fade, 1));
   color: var(--ink);
   overflow: auto;
 }
+/* the art may start outside the box: don't clip it mid-flight */
+.lightbox.is-zooming { overflow: visible; }
+.lb-text,
+.lb-close { opacity: var(--lb-fade, 1); }
 .lightbox[open] {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -428,10 +433,10 @@ h1 {
   inset: 0;
   background: var(--grain);
   mix-blend-mode: multiply;
-  opacity: 0.32;
+  opacity: calc(0.32 * var(--lb-fade, 1));
   pointer-events: none;
 }
-.lightbox::backdrop { background: rgba(27, 26, 24, 0.55); }
+.lightbox::backdrop { background: rgba(27, 26, 24, calc(0.55 * var(--lb-fade, 1))); }
 
 .lb-art {
   /* as tall as the dialog allows, in the clock cards' proportions */
