@@ -2,7 +2,7 @@
 // It zooms out of the tapped card and back into it.
 import { animate } from 'animejs';
 import { MEANINGS } from './meanings.js';
-import { cardLine, placeLine } from './card-info.js';
+import { cardLine } from './card-info.js';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OPEN_MS = 450;
@@ -58,15 +58,18 @@ export function createLightbox({ onClose } = {}) {
     art.style.transform = '';
     el.style.visibility = '';
     if (dialog.open) dialog.close();
-    el.focus({ preventScroll: true });
+    // `from` may be just the art inside a button (the deck view): focus the button
+    (el.closest('button') ?? el).focus({ preventScroll: true });
     onClose?.();
   }
 
-  function open(card, index, from) {
+  /** `place` is the small line above the name ("August"); empty hides it. */
+  function open(card, place, from) {
     if (dialog.open || fromEl) return;
     fromEl = from;
     const { keywords, meaning } = MEANINGS[card.name];
-    q('#lb-place').textContent = placeLine(index);
+    q('#lb-place').textContent = place;
+    q('#lb-place').hidden = !place;
     q('#lb-name').textContent = card.name;
     q('#lb-line').textContent = cardLine(card);
     q('#lb-keywords').textContent = keywords.join(' · ');

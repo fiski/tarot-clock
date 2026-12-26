@@ -65,6 +65,12 @@ export const FULL_DECK = [
   ),
 ];
 
+/** The whole deck in reading order, for the deck view: majors, then each suit. */
+export const DECK_SECTIONS = [
+  { title: 'Major Arcana', cards: FULL_DECK.filter((c) => c.suit === 'Major') },
+  ...Object.keys(SUIT_THEMES).map((suit) => ({ title: suit, cards: FULL_DECK.filter((c) => c.suit === suit) })),
+];
+
 const byName = (name) => FULL_DECK.find((c) => c.name === name);
 
 // The spread from the script: Chariot in the middle, 5 pentacles,

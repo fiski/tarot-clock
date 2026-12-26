@@ -1,6 +1,8 @@
 import { animate, utils } from 'animejs';
 import { YEAR, MONTHS, SUIT_THEMES, demoSpread, randomSpread, analyse } from './deck.js';
 import { createLightbox } from './lightbox.js';
+import { createDeckView } from './deckview.js';
+import { placeLine } from './card-info.js';
 import { createSunFlow } from './sunflow.js';
 
 // ---------- constants ----------
@@ -481,6 +483,7 @@ function renderCopy(def, instant) {
 // ---------- interaction ----------
 
 const lightbox = createLightbox();
+const deckView = createDeckView({ lightbox });
 
 function go(to) {
   const clamped = Math.max(0, Math.min(STEPS.length - 1, to));
@@ -497,7 +500,7 @@ function openCard(i) {
     selected = i;
     render();
   }
-  lightbox.open([...spread.months, spread.center][i], i, cardEls[i]);
+  lightbox.open([...spread.months, spread.center][i], placeLine(i), cardEls[i]);
 }
 
 // On the last step, a tap on an empty spot clears the selection
@@ -532,10 +535,12 @@ STEPS.forEach((_, i) => {
 $('prev').addEventListener('click', () => go(step - 1));
 $('next').addEventListener('click', () => (step === STEPS.length - 1 ? redraw(randomSpread()) : go(step + 1)));
 document.querySelector('[data-action="draw"]').addEventListener('click', () => redraw(randomSpread()));
+document.querySelector('[data-action="deck"]').addEventListener('click', () => deckView.open());
 document.querySelector('[data-action="demo"]').addEventListener('click', () => redraw(demoSpread()));
 
 addEventListener('keydown', (e) => {
-  if (lightbox.isOpen()) return; // the lightbox handles its own keys (Esc closes it)
+  // The dialogs handle their own keys (Esc closes them); the clock stays put behind them
+  if (lightbox.isOpen() || deckView.isOpen()) return;
   if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
   if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(step + 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1); }
