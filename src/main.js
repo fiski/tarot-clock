@@ -1,5 +1,6 @@
 import { animate, utils } from 'animejs';
 import { YEAR, MONTHS, SUIT_THEMES, demoSpread, randomSpread, analyse } from './deck.js';
+import { createLightbox } from './lightbox.js';
 
 // ---------- constants ----------
 
@@ -519,6 +520,12 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1); }
   if (e.key === 'Escape' && selected !== null) { selected = null; render(); }
 });
+
+// ---------- lightbox ----------
+
+const lightbox = createLightbox();
+// TEMPORARY (Task 2 check): replaced by real wiring in Task 3
+window.__lb = { lightbox, cardEls, spread: () => spread };
 
 // ---------- sizing ----------
 

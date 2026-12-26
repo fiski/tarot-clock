@@ -398,3 +398,100 @@ h1 {
 
 .card:focus-visible { outline: none; }
 .card:focus-visible .card-front { outline: var(--line) solid var(--red); outline-offset: 4px; }
+
+/* ---------- lightbox ---------- */
+/* One card, large: bone paper like the page, art on the left, meaning on the right */
+
+.lightbox {
+  position: fixed;
+  width: min(1000px, 92vw);
+  max-width: none;
+  max-height: 88dvh;
+  padding: 40px 56px 40px 40px;
+  border: var(--line) solid var(--ink);
+  border-radius: 0;
+  background: var(--bone);
+  color: var(--ink);
+  overflow: auto;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 48px;
+  align-items: center;
+}
+/* the same grain as the page, over the paper */
+.lightbox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.lightbox::backdrop { background: rgba(27, 26, 24, 0.55); }
+
+.lb-art {
+  /* as tall as the dialog allows, in the clock cards' proportions */
+  height: min(calc(88dvh - 82px), 720px);
+  aspect-ratio: 88 / 170;
+  padding: 6%;
+  border: var(--line) solid var(--ink);
+  background: var(--bone);
+}
+.lb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--art-filter);
+  outline: var(--line) solid rgba(27, 26, 24, 0.5);
+}
+.lb-drawn { display: none; }
+.lightbox.is-drawn .lb-img { display: none; }
+.lightbox.is-drawn .lb-drawn {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: var(--line) solid var(--ink);
+}
+.lb-glyph { font-size: clamp(64px, 12vw, 140px); line-height: 1; }
+
+.lb-text { max-width: 30em; }
+.lb-place {
+  margin: 0 0 6px;
+  font-family: var(--font-sc);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--graphite);
+}
+.lb-name { margin: 0 0 4px; font-size: 34px; font-weight: 400; line-height: 1.1; }
+.lb-line { margin: 0 0 22px; font-style: italic; color: var(--graphite); }
+.lb-keywords {
+  margin: 0 0 14px;
+  font-family: var(--font-sc);
+  letter-spacing: 0.04em;
+}
+.lb-meaning { margin: 0; font-size: 19px; line-height: 1.5; }
+
+.lb-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 4px 8px;
+  background: none;
+  border: 0;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lb-close:focus-visible { outline: var(--line) solid var(--red); outline-offset: 3px; }
+
+@media (max-aspect-ratio: 5/4) {
+  .lightbox { padding: 44px 20px 24px; }
+  .lightbox[open] { grid-template-columns: 1fr; gap: 20px; }
+  .lb-art { height: min(55dvh, 520px); justify-self: center; }
+  .lb-name { font-size: 28px; }
+  .lb-meaning { font-size: 17px; }
+}
