@@ -76,12 +76,15 @@ const labelEls = MONTHS.map((m) => {
   return el;
 });
 
+const ACCENT_Z = 200;
+const baseZ = (i) => (i === 12 ? 1 : 100 - i); // January on top of the deck
 const cardEls = Array.from({ length: 13 }, (_, i) => {
   const el = document.createElement('button');
   el.type = 'button';
   el.className = 'card';
-  el.style.zIndex = i === 12 ? 1 : 100 - i; // January on top of the deck
+  el.style.zIndex = baseZ(i);
   el.innerHTML = `
+    <div class="aura" aria-hidden="true"></div>
     <div class="card-inner">
       <div class="card-back"></div>
       <div class="card-front"><img class="art-img" alt="" decoding="async" /><div class="art"><span class="glyph"></span></div><div class="title"></div></div>
@@ -418,8 +421,7 @@ function render({ instant = false } = {}) {
     );
   }
   later(emphAt, () => {
-    cardEls.forEach((el, i) => el.classList.toggle('is-accent', next.cards[i].emphasis === 'accent'));
-    labelEls.forEach((el, i) => el.classList.toggle('is-accent', next.accentLabels.includes(i)));
+    applyAccents(next);
   });
   running.push(
     animate(labelEls, {
@@ -439,8 +441,7 @@ function render({ instant = false } = {}) {
   }
 
   if (fast) {
-    cardEls.forEach((el, i) => el.classList.toggle('is-accent', next.cards[i].emphasis === 'accent'));
-    labelEls.forEach((el, i) => el.classList.toggle('is-accent', next.accentLabels.includes(i)));
+    applyAccents(next);
   }
 
   const total = Math.max(t, emphAt + 900 * k);
@@ -454,6 +455,16 @@ function render({ instant = false } = {}) {
   });
   renderCopy(def, instant);
   return total;
+}
+
+/** Mark the accent cards and labels. Accent cards rise above their neighbours. */
+function applyAccents(next) {
+  cardEls.forEach((el, i) => {
+    const on = next.cards[i].emphasis === 'accent';
+    el.classList.toggle('is-accent', on);
+    el.style.zIndex = on ? ACCENT_Z : baseZ(i);
+  });
+  labelEls.forEach((el, i) => el.classList.toggle('is-accent', next.accentLabels.includes(i)));
 }
 
 let copyToken = 0;
