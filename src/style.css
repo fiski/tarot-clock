@@ -424,13 +424,14 @@ h1 {
 .stage.is-small .name-short { display: block; }
 .stage.is-small .title { font-family: var(--font); letter-spacing: 0; }
 
-.card.is-accent .card-front.has-image { box-shadow: 0 0 0 var(--line) var(--red); }
+/* Accent cards stay black: the dimming of the others already does the pointing */
+.card.is-accent .card-front.has-image { box-shadow: 0 0 0 var(--line) var(--ink); }
 
 .card.is-accent .card-front,
 .card.is-accent .card-back,
 .card.is-accent .art,
-.card.is-accent .title { border-color: var(--red); }
-.card.is-accent .title { color: var(--red); }
+.card.is-accent .title { border-color: var(--ink); }
+.card.is-accent .title { color: var(--ink); }
 
 .card:focus-visible { outline: none; }
 .card:focus-visible .card-front { outline: var(--line) solid var(--red); outline-offset: 4px; }
