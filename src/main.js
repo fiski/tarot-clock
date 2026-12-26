@@ -13,6 +13,11 @@ const $ = (id) => document.getElementById(id);
 const stage = $('stage');
 const hand = $('hand');
 const ring = stage.querySelector('.ring');
+const sun = $('sun');
+const engraving = $('engraving');
+// Starting values live in anime (not CSS) so its transforms aren't multiplied by CSS `scale`
+utils.set(sun, { scale: 0 });
+utils.set(engraving, { scale: 0.85 });
 
 // ---------- state ----------
 
@@ -70,7 +75,7 @@ const cardEls = Array.from({ length: 13 }, (_, i) => {
   el.innerHTML = `
     <div class="card-inner">
       <div class="card-back"></div>
-      <div class="card-front"><span class="glyph"></span><span class="suit"></span></div>
+      <div class="card-front"><div class="art"><span class="glyph"></span></div><div class="title"></div></div>
     </div>`;
   el.addEventListener('click', () => select(i));
   $('cards').append(el);
@@ -86,7 +91,8 @@ function fillFaces() {
   cards.forEach((c, i) => {
     const el = cardEls[i];
     el.querySelector('.glyph').textContent = c.glyph;
-    el.querySelector('.suit').textContent = c.suit === 'Major' ? 'Major' : c.suit;
+    // Title box: the major's name (without "The"), or the suit for minors
+    el.querySelector('.title').textContent = c.suit === 'Major' ? c.name.replace(/^The /, '') : c.suit;
     el.classList.toggle('is-major', c.suit === 'Major');
     el.setAttribute('aria-label', i === 12 ? `Card of the year: ${c.name}` : `${MONTHS[i]}: ${c.name}`);
     el.title = c.name;
@@ -298,6 +304,7 @@ function snapshot(def) {
     labels: MONTHS.map((_, i) => def.labels(i)),
     accentLabels: def.accentLabels || [],
     hand: def.hand,
+    sun: step >= 2 ? 1 : 0, // the black sun rises with the card of the year
   };
 }
 
@@ -357,6 +364,17 @@ function render({ instant = false } = {}) {
 
   if (collecting) { flipPhase(); layoutPhase(); }
   else { layoutPhase(); flipPhase(); }
+
+  // The black sun: rises slowly behind the year card, sinks quickly
+  if (!prev || prev.sun !== next.sun) {
+    if (next.sun) {
+      running.push(animate(sun, { scale: 1, duration: 2200 * k, ease: 'outExpo' }));
+      running.push(animate(engraving, { opacity: 0.75, scale: 1, delay: 250 * k, duration: 2600 * k, ease: 'outExpo' }));
+    } else {
+      running.push(animate(sun, { scale: 0, duration: 600 * k, ease: 'inQuart' }));
+      running.push(animate(engraving, { opacity: 0, scale: 0.85, duration: 400 * k, ease: 'inQuad' }));
+    }
+  }
 
   // Ring and labels ride along with the layout
   running.push(

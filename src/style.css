@@ -1,12 +1,21 @@
+/* Gritty, simple: photocopied bone paper, black ink, grain, one red.
+   The single loud thing is the black sun that rises behind the year card. */
+
 :root {
-  --paper: #f2ede3;
-  --ink: #1d1b17;
-  --muted: #8b8478;
-  --accent: #9b3b25;
+  --bone: #e3dfd5;      /* cool photocopy paper, not cream */
+  --ink: #1b1a18;
+  --graphite: #6e6a62;
+  --pencil: #a9a499;
+  --red: #d6402f;       /* the red sun: only ever means "look here" */
   --line: 1px;
 
-  /* Placeholder type until the aesthetic is decided */
-  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+  --font-sc: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
+
+  /* Film grain, tiled. Multiplied over paper, screened over ink. */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* Slow blotches, like an uneven photocopy */
+  --blotch: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
 }
 
 * { box-sizing: border-box; }
@@ -14,15 +23,27 @@
 html, body { height: 100%; margin: 0; }
 
 body {
-  background: var(--paper);
+  background-color: var(--bone);
   color: var(--ink);
   font-family: var(--font);
+  font-size: 18px;
   -webkit-font-smoothing: antialiased;
 }
 
-button { font: inherit; color: inherit; }
+/* Paper texture over everything; clicks pass through */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: multiply;
+}
+body::before { background: var(--blotch); opacity: 0.1; }
+body::after { background: var(--grain); opacity: 0.32; }
 
-.muted { color: var(--muted); }
+button { font: inherit; color: inherit; }
 
 /* ---------- layout ---------- */
 
@@ -30,23 +51,24 @@ button { font: inherit; color: inherit; }
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: 20px 28px 24px;
+  padding: 22px 32px 26px;
 }
 
 .top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 17px;
 }
-.brand { white-space: nowrap; }
-.top-actions { display: flex; gap: 20px; }
+.brand { font-family: var(--font-sc); font-size: 22px; letter-spacing: 0.04em; white-space: nowrap; }
+.brand .year { color: var(--graphite); }
+.top-actions { display: flex; gap: 22px; }
 
 .link {
   background: none;
   border: 0;
-  padding: 0;
-  font-size: 12px;
+  padding: 0 0 1px;
+  font-size: 17px;
+  font-style: italic;
   cursor: pointer;
   border-bottom: var(--line) solid transparent;
 }
@@ -56,7 +78,7 @@ button { font: inherit; color: inherit; }
   flex: 1;
   min-height: 0;
   display: flex;
-  gap: 40px;
+  gap: 48px;
   align-items: stretch;
 }
 
@@ -69,54 +91,41 @@ button { font: inherit; color: inherit; }
 }
 
 .panel {
-  width: 340px;
+  width: 360px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 20px;
-}
-
-@media (max-aspect-ratio: 5/4) {
-  .app { height: auto; min-height: 100dvh; padding: 16px 16px 24px; }
-  .main { flex-direction: column; gap: 8px; }
-  .stage-wrap { flex: none; height: min(100vw - 32px, 62dvh); }
-  .panel { width: 100%; max-width: 520px; margin: 0 auto; gap: 12px; }
-  h1 { font-size: 24px; }
-  .copy p { font-size: 15px; }
-  .top { font-size: 16px; }
-  .top-actions { gap: 14px; }
+  gap: 22px;
 }
 
 /* ---------- copy ---------- */
 
-.copy { min-height: 200px; }
-@media (max-aspect-ratio: 5/4) { .copy { min-height: 150px; } }
+.copy { min-height: 230px; }
 
 h1 {
   font-weight: 400;
-  font-size: 28px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.12;
+  margin: 0 0 14px;
 }
-.copy p { font-size: 16px; line-height: 1.5; margin: 0 0 10px; }
-.copy .body p { margin: 0 0 8px; }
-.copy .hint { color: var(--muted); font-size: 12px; }
+.copy .body p { font-size: 18px; line-height: 1.5; margin: 0 0 10px; }
+.copy .hint { color: var(--graphite); font-size: 16px; font-style: italic; margin: 4px 0 0; }
 
 .nav { display: flex; align-items: center; gap: 14px; }
 
 .btn {
   background: none;
   border: var(--line) solid var(--ink);
-  padding: 8px 16px;
-  font-size: 12px;
+  padding: 7px 18px 8px;
+  font-size: 17px;
   cursor: pointer;
 }
-.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid { background: var(--ink); color: var(--bone); }
 .btn:disabled { opacity: 0.25; cursor: default; }
+.btn:focus-visible, .link:focus-visible, .dot:focus-visible { outline: var(--line) solid var(--red); outline-offset: 3px; }
 
-.dots { flex: 1; display: flex; gap: 8px; justify-content: center; }
+.dots { flex: 1; display: flex; gap: 9px; justify-content: center; }
 .dot {
   width: 7px;
   height: 7px;
@@ -127,6 +136,19 @@ h1 {
   cursor: pointer;
 }
 .dot.is-on { background: var(--ink); }
+
+@media (max-aspect-ratio: 5/4) {
+  .app { height: auto; min-height: 100dvh; padding: 16px 16px 24px; }
+  .main { flex-direction: column; gap: 8px; }
+  .stage-wrap { flex: none; height: min(100vw - 32px, 62dvh); }
+  .panel { width: 100%; max-width: 520px; margin: 0 auto; gap: 14px; }
+  .copy { min-height: 170px; }
+  h1 { font-size: 26px; }
+  .copy .body p { font-size: 17px; }
+  .brand { font-size: 19px; }
+  .link { font-size: 16px; }
+  .top-actions { gap: 14px; }
+}
 
 /* ---------- stage ---------- */
 
@@ -140,12 +162,58 @@ h1 {
   height: var(--S);
 }
 
+/* Engraved concentric lines around the sun, like a plate in an old book */
+.engraving {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--S) * 0.48);
+  aspect-ratio: 1;
+  margin: calc(var(--S) * -0.24) 0 0 calc(var(--S) * -0.24);
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle closest-side,
+    var(--ink) 0 0.8px,
+    transparent 1.2px max(3.2px, calc(var(--S) * 0.0062))
+  );
+  -webkit-mask: radial-gradient(circle closest-side, transparent 66%, #000 69%, rgba(0, 0, 0, 0.5) 82%, transparent 96%);
+  mask: radial-gradient(circle closest-side, transparent 66%, #000 69%, rgba(0, 0, 0, 0.5) 82%, transparent 96%);
+  opacity: 0;
+}
+
+/* The black sun: a grainy disc with a dithered halo */
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--S) * 0.42);
+  aspect-ratio: 1;
+  margin: calc(var(--S) * -0.21) 0 0 calc(var(--S) * -0.21);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    var(--ink) 0 74%,
+    rgba(27, 26, 24, 0.5) 77%,
+    rgba(27, 26, 24, 0.16) 86%,
+    transparent 100%
+  );
+}
+.sun::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--grain);
+  mix-blend-mode: screen;
+  opacity: 0.16;
+}
+
 .dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ring {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 0.12;
-  stroke-opacity: 0.35;
+  stroke-width: 0.14;
+  stroke-opacity: 0.45;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   opacity: 0;
@@ -156,34 +224,35 @@ h1 {
   position: absolute;
   left: 50%;
   top: 50%;
-  font-size: max(9px, calc(var(--S) * 0.016));
+  font-family: var(--font-sc);
+  font-size: max(11px, calc(var(--S) * 0.021));
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: var(--graphite);
   opacity: 0;
   translate: -50% -50%;
   transition: color 0.4s;
 }
-.label.is-accent { color: var(--accent); }
+.label.is-accent { color: var(--red); }
 
 .hand {
   position: absolute;
   left: 50%;
   bottom: 50%;
-  width: var(--line);
-  margin-left: calc(var(--line) / -2);
-  height: calc(var(--S) * 0.215);
-  background: var(--ink);
+  width: 1.5px;
+  margin-left: -0.75px;
+  height: calc(var(--S) * 0.218);
+  background: var(--red);
   transform-origin: 50% 100%;
   opacity: 0;
 }
 .hand-tip {
   position: absolute;
   top: -3px;
-  left: -2.5px;
+  left: -2.25px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--red);
 }
 
 /* ---------- cards ---------- */
@@ -205,12 +274,12 @@ h1 {
 }
 .stage.is-explore .card { pointer-events: auto; cursor: pointer; }
 
-/* Opaque backing so the ring never shows through a dimmed card */
+/* Opaque backing so lines never show through a dimmed card */
 .card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--paper);
+  background: var(--bone);
 }
 
 .card-inner {
@@ -224,58 +293,74 @@ h1 {
 .card-front {
   position: absolute;
   inset: 0;
-  background: var(--paper);
   border: var(--line) solid var(--ink);
   backface-visibility: hidden;
-  transition: border-color 0.4s, box-shadow 0.4s;
+  transition: border-color 0.4s;
 }
 
-/* Back: double stroke with a small dial in the middle */
+/* Back: solid ink with grain, a bone frame and a small sun */
+.card-back {
+  /* mostly ink, with just a little grain showing through */
+  background-image: linear-gradient(rgba(27, 26, 24, 0.88), rgba(27, 26, 24, 0.88)), var(--grain);
+  background-size: auto, 160px;
+}
 .card-back::before {
   content: '';
   position: absolute;
-  inset: 7%;
-  border: var(--line) solid var(--ink);
-  opacity: 0.5;
+  inset: 6%;
+  border: var(--line) solid var(--bone);
+  opacity: 0.55;
 }
 .card-back::after {
   content: '';
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 34%;
+  width: 30%;
   aspect-ratio: 1;
   translate: -50% -50%;
-  border: var(--line) solid var(--ink);
+  border: var(--line) solid var(--bone);
   border-radius: 50%;
-  opacity: 0.5;
+  opacity: 0.7;
 }
 
+/* Front: a tarot frame. Picture window above, title box below. */
 .card-front {
   transform: rotateY(180deg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6%;
+  background: var(--bone);
+  padding: 6%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 5%;
+}
+.art {
+  border: var(--line) solid var(--ink);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.4s;
 }
 .glyph {
-  font-size: calc(var(--cw) * 0.42);
+  font-size: calc(var(--cw) * 0.4);
   line-height: 1;
 }
-.suit {
-  font-size: max(7px, calc(var(--cw) * 0.1));
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+.title {
+  border: var(--line) solid var(--ink);
+  padding: 5% 2% 6%;
+  text-align: center;
+  font-family: var(--font-sc);
+  font-size: max(6px, calc(var(--cw) * 0.088));
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: border-color 0.4s, color 0.4s;
 }
 
 .card.is-accent .card-front,
-.card.is-accent .card-back {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 var(--line) var(--accent);
-}
-.card.is-accent .suit { color: var(--accent); }
+.card.is-accent .card-back,
+.card.is-accent .art,
+.card.is-accent .title { border-color: var(--red); }
+.card.is-accent .title { color: var(--red); }
 
 .card:focus-visible { outline: none; }
-.card:focus-visible .card-front { outline: var(--line) dashed var(--ink); outline-offset: 4px; }
+.card:focus-visible .card-front { outline: var(--line) solid var(--red); outline-offset: 4px; }

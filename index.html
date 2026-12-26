@@ -4,12 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tarot Clock · The Year Ahead Spread</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div class="app">
       <header class="top">
-        <div class="brand">Tarot Clock <span class="muted">/ <span id="year"></span></span></div>
+        <div class="brand">Tarot Clock <span class="year" id="year"></span></div>
         <div class="top-actions">
           <button type="button" class="link" data-action="demo">Example</button>
           <button type="button" class="link" data-action="draw">Draw your own</button>
@@ -19,6 +25,8 @@
       <main class="main">
         <div class="stage-wrap" id="stage-wrap">
           <div class="stage" id="stage">
+            <div class="engraving" id="engraving" aria-hidden="true"></div>
+            <div class="sun" id="sun" aria-hidden="true"></div>
             <svg class="dial" viewBox="-50 -50 100 100" aria-hidden="true">
               <circle class="ring" r="39" pathLength="1" />
             </svg>
