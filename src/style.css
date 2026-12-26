@@ -438,11 +438,17 @@ h1 {
 }
 .lightbox::backdrop { background: rgba(27, 26, 24, calc(0.55 * var(--lb-fade, 1))); }
 
+.lightbox {
+  /* the art is as tall as the dialog allows, in the clock cards' proportions */
+  --lb-art-h: min(calc(88dvh - 82px), 720px);
+}
 .lb-art {
-  /* as tall as the dialog allows, in the clock cards' proportions */
-  height: min(calc(88dvh - 82px), 720px);
-  aspect-ratio: 88 / 170;
-  padding: 6%;
+  /* Width and mat come from the height, never from percentages: percentage
+     padding inside an auto grid column is sized differently per browser,
+     and in some it spills into the gap next to the text. */
+  height: var(--lb-art-h);
+  width: calc(var(--lb-art-h) * 88 / 170);
+  padding: calc(var(--lb-art-h) * 0.031);
   border: var(--line) solid var(--ink);
   background: var(--bone);
 }
@@ -497,7 +503,8 @@ h1 {
 @media (max-aspect-ratio: 5/4) {
   .lightbox { padding: 44px 20px 24px; }
   .lightbox[open] { grid-template-columns: 1fr; gap: 20px; }
-  .lb-art { height: min(55dvh, 520px); justify-self: center; }
+  .lightbox { --lb-art-h: min(55dvh, 520px); }
+  .lb-art { justify-self: center; }
   .lb-name { font-size: 28px; }
   .lb-meaning { font-size: 17px; }
 }
