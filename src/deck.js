@@ -34,7 +34,7 @@ const RANKS = [
 // Card art: the Visconti-Sforza deck (Milan, c.1450), public domain scans in public/cards.
 // Five cards are lost from the original deck or missing from the scan set;
 // those keep the drawn placeholder frame.
-const ART = `${import.meta.env.BASE_URL}cards/visconti-sforza/`;
+const ART = `${import.meta.env?.BASE_URL ?? '/'}cards/visconti-sforza/`;
 const SUIT_FILE = { Pentacles: 'Pents', Cups: 'Cups', Swords: 'Swords', Wands: 'Wands' };
 const MISSING = new Set(['Devil', 'Tower', 'Pents12', 'Swords03', 'Cups14']);
 // This deck numbers Justice 8 and Strength 11 (the older order), so majors are
