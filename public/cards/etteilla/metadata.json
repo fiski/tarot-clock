@@ -2,8 +2,8 @@
   "name": "Grand Etteilla",
   "source": "Wikimedia Commons",
   "category": "https://commons.wikimedia.org/wiki/Category:Etteilla%20I%20tarot%20deck",
-  "note": "Divinatory tarot in Etteilla's system (H. Pussey edition, Paris, c.1880-1890), BnF scans. Own 1-78 numbering; 75 cards (16 and 17 at lower resolution; 49, 63 and 78 are missing on Commons).",
-  "card_count": 75,
+  "note": "Divinatory tarot in Etteilla's system (H. Pussey edition, Paris, c.1880-1890), BnF scans. Own 1-78 numbering; all 78 cards (16 and 17 at lower resolution; 49, 63 and 78 are missing from that copy and were filled in from two other BnF copies of the same H. Pussey deck: btv1b10543181f for 49 and 63, btv1b105101428 for 78). Back.jpg is the card back from the main copy.",
+  "card_count": 78,
   "cards": [
     {
       "card": "01_Etteilla.jpg",
@@ -390,6 +390,14 @@
       "height": 2800
     },
     {
+      "card": "49_Table.jpg",
+      "source_file": "Jeu de tarot divinatoire dit \"Grand Etteilla\" ou \"tarot égyptien\" - jeu de cartes, estampe - btv1b10543181f (097 of 160).jpg",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_\"Grand_Etteilla\"_ou_\"tarot_égyptien\"_-_jeu_de_cartes,_estampe_-_btv1b10543181f_(097_of_160).jpg",
+      "width": 720,
+      "height": 1291
+    },
+    {
       "card": "50_Homme_de_Robe.jpg",
       "source_file": "Jeu de tarot divinatoire dit \"Grand Etteilla\" ou \"tarot égyptien\" - jeu de cartes, estampe - btv1b105111415 (093 of 166).jpg",
       "license": "Public domain",
@@ -492,6 +500,14 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(117_of_166).jpg",
       "width": 1610,
       "height": 2839
+    },
+    {
+      "card": "63_Extreme.jpg",
+      "source_file": "Jeu de tarot divinatoire dit \"Grand Etteilla\" ou \"tarot égyptien\" - jeu de cartes, estampe - btv1b10543181f (149 of 160).jpg",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_\"Grand_Etteilla\"_ou_\"tarot_égyptien\"_-_jeu_de_cartes,_estampe_-_btv1b10543181f_(149_of_160).jpg",
+      "width": 720,
+      "height": 1306
     },
     {
       "card": "64_Homme_Brun.jpg",
@@ -604,6 +620,22 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_%22Grand_Etteilla%22_ou_%22tarot_%C3%A9gyptien%22_-_jeu_de_cartes,_estampe_-_btv1b105111415_(145_of_166).jpg",
       "width": 1601,
       "height": 2773
+    },
+    {
+      "card": "78_Folie.jpg",
+      "source_file": "Jeu de tarot divinatoire dit \"Grand Etteilla\" ou \"tarot égyptien\" - jeu de cartes, estampe - btv1b105101428 (155 of 157).jpg",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_\"Grand_Etteilla\"_ou_\"tarot_égyptien\"_-_jeu_de_cartes,_estampe_-_btv1b105101428_(155_of_157).jpg",
+      "width": 720,
+      "height": 1265
+    },
+    {
+      "card": "Back.jpg",
+      "source_file": "Jeu de tarot divinatoire dit \"Grand Etteilla\" ou \"tarot égyptien\" - jeu de cartes, estampe - btv1b105111415 (146 of 166).jpg",
+      "license": "Public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeu_de_tarot_divinatoire_dit_\"Grand_Etteilla\"_ou_\"tarot_égyptien\"_-_jeu_de_cartes,_estampe_-_btv1b105111415_(146_of_166).jpg",
+      "width": 720,
+      "height": 1249
     }
   ]
 }
