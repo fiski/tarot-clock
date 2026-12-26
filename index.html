@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarot Clock · The Year Ahead Spread</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">Tarot Clock <span class="muted">/ <span id="year"></span></span></div>
+        <div class="top-actions">
+          <button type="button" class="link" data-action="demo">Example</button>
+          <button type="button" class="link" data-action="draw">Draw your own</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="stage-wrap" id="stage-wrap">
+          <div class="stage" id="stage">
+            <svg class="dial" viewBox="-50 -50 100 100" aria-hidden="true">
+              <circle class="ring" r="39" pathLength="1" />
+            </svg>
+            <div class="labels" id="labels"></div>
+            <div class="hand" id="hand"><span class="hand-tip"></span></div>
+            <div class="cards" id="cards"></div>
+          </div>
+        </div>
+
+        <section class="panel" aria-live="polite">
+          <div class="step-count mono"><span id="step-num">01</span> / <span id="step-total">07</span></div>
+          <div class="copy" id="copy">
+            <h1 id="title"></h1>
+            <div class="body" id="body"></div>
+            <p class="hint mono" id="hint"></p>
+          </div>
+          <nav class="nav">
+            <button type="button" class="btn" id="prev">Back</button>
+            <div class="dots" id="dots"></div>
+            <button type="button" class="btn btn-solid" id="next">Next</button>
+          </nav>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

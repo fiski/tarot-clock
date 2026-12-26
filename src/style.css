@@ -1,0 +1,290 @@
+:root {
+  --paper: #f2ede3;
+  --ink: #1d1b17;
+  --muted: #8b8478;
+  --accent: #9b3b25;
+  --line: 1px;
+
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; color: inherit; }
+
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; }
+.muted { color: var(--muted); }
+
+/* ---------- layout ---------- */
+
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 28px 24px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 20px;
+}
+.brand { font-style: italic; white-space: nowrap; }
+.top-actions { display: flex; gap: 20px; }
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border-bottom: var(--line) solid transparent;
+}
+.link:hover { border-bottom-color: currentColor; }
+
+.main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.stage-wrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.panel {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .app { height: auto; min-height: 100dvh; padding: 16px 16px 24px; }
+  .main { flex-direction: column; gap: 8px; }
+  .stage-wrap { flex: none; height: min(100vw - 32px, 62dvh); }
+  .panel { width: 100%; max-width: 520px; margin: 0 auto; gap: 12px; }
+  h1 { font-size: 28px; }
+  .copy p { font-size: 17px; }
+  .top { font-size: 18px; }
+  .top-actions { gap: 14px; }
+}
+
+/* ---------- copy ---------- */
+
+.copy { min-height: 200px; }
+@media (max-aspect-ratio: 5/4) { .copy { min-height: 150px; } }
+
+h1 {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 34px;
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+.copy p { font-size: 19px; line-height: 1.4; margin: 0 0 10px; }
+.copy .body p { margin: 0 0 8px; }
+.copy .hint { color: var(--muted); font-size: 11px; }
+.step-count { color: var(--muted); }
+
+.nav { display: flex; align-items: center; gap: 14px; }
+
+.btn {
+  background: none;
+  border: var(--line) solid var(--ink);
+  padding: 8px 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn:disabled { opacity: 0.25; cursor: default; }
+
+.dots { flex: 1; display: flex; gap: 8px; justify-content: center; }
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 50%;
+  border: var(--line) solid var(--ink);
+  background: none;
+  cursor: pointer;
+}
+.dot.is-on { background: var(--ink); }
+
+/* ---------- stage ---------- */
+
+.stage {
+  /* --S (stage size in px) is set from JS */
+  --S: 600px;
+  --cw: calc(var(--S) * 0.1);
+  --ch: calc(var(--S) * 0.16);
+  position: relative;
+  width: var(--S);
+  height: var(--S);
+}
+
+.dial { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.12;
+  stroke-opacity: 0.35;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-family: var(--mono);
+  font-size: max(9px, calc(var(--S) * 0.016));
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  opacity: 0;
+  translate: -50% -50%;
+  transition: color 0.4s;
+}
+.label.is-accent { color: var(--accent); }
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: var(--line);
+  margin-left: calc(var(--line) / -2);
+  height: calc(var(--S) * 0.215);
+  background: var(--ink);
+  transform-origin: 50% 100%;
+  opacity: 0;
+}
+.hand-tip {
+  position: absolute;
+  top: -3px;
+  left: -2.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* ---------- cards ---------- */
+
+.cards { position: absolute; inset: 0; }
+
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cw);
+  height: var(--ch);
+  margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 800px;
+  pointer-events: none;
+}
+.stage.is-explore .card { pointer-events: auto; cursor: pointer; }
+
+/* Opaque backing so the ring never shows through a dimmed card */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.card-back,
+.card-front {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  border: var(--line) solid var(--ink);
+  backface-visibility: hidden;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+/* Back: double stroke with a small dial in the middle */
+.card-back::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border: var(--line) solid var(--ink);
+  opacity: 0.5;
+}
+.card-back::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+}
+.glyph {
+  font-size: calc(var(--cw) * 0.42);
+  line-height: 1;
+}
+.suit {
+  font-family: var(--mono);
+  font-size: max(7px, calc(var(--cw) * 0.1));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.card.is-major .glyph { font-style: italic; }
+
+.card.is-accent .card-front,
+.card.is-accent .card-back {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 var(--line) var(--accent);
+}
+.card.is-accent .suit { color: var(--accent); }
+
+.card:focus-visible { outline: none; }
+.card:focus-visible .card-front { outline: var(--line) dashed var(--ink); outline-offset: 4px; }
